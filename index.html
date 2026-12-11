@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Apneia em casa: treino de respiração</title>
+<meta name="claude:search" content="Guia de treino de apneia para fazer em casa, para quem quer começar no mergulho livre. Traz regras de segurança, seis exercícios de respiração, tabelas de CO₂ e O₂ e um guia de respiração animado. Visual azul-marinho e verde-água, parecido com um caderno de treino de mergulho livre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF6F4; --surface:#FFFFFF; --ink:#08262D; --muted:#4A6A70; --line:#C9DEDA;
+  --deep:#0B3C49; --accent:#0E8F86; --accent-ink:#FFFFFF; --warn-bg:#FFF3D1; --warn-ink:#5C4300; --warn-line:#E5B93C;
+  --orb1:#7ED6CC; --orb2:#0E8F86;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#051A20; --surface:#0A2A33; --ink:#E4F3F0; --muted:#97B8BC; --line:#164250;
+    --deep:#031014; --accent:#4FD1C5; --accent-ink:#031014; --warn-bg:#2F2606; --warn-ink:#F6DE94; --warn-line:#8A6D14;
+    --orb1:#2A8F96; --orb2:#4FD1C5; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#051A20; --surface:#0A2A33; --ink:#E4F3F0; --muted:#97B8BC; --line:#164250;
+  --deep:#031014; --accent:#4FD1C5; --accent-ink:#031014; --warn-bg:#2F2606; --warn-ink:#F6DE94; --warn-line:#8A6D14;
+  --orb1:#2A8F96; --orb2:#4FD1C5; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+
+/* hero */
+.hero{background:var(--deep);color:#E4F3F0;padding:3.5rem 0 3rem;text-align:center}
+.hero h1{font-size:clamp(2.4rem,9vw,4rem);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:30rem;margin:1rem auto 0;color:#B9D8D6}
+.orb-box{margin:2.25rem auto 0;width:min(78vw,17rem);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.ring{position:absolute;inset:0;border:2px solid rgba(126,214,204,.35);border-radius:50%}
+.orb{width:48%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--orb1),var(--orb2));
+  transform:scale(1);transition:transform 4s ease-in-out;display:grid;place-items:center;color:#031014;font:700 1.1rem "Bricolage Grotesque",sans-serif}
+.orb span{transform:none}
+.orb.in{transform:scale(1.95)}
+.orb.out{transform:scale(1)}
+.btn{margin-top:1.5rem;font:600 1rem "Figtree",sans-serif;background:#4FD1C5;color:#031014;border:0;border-radius:999px;padding:.8rem 1.8rem;cursor:pointer}
+.btn:hover{background:#7ED6CC}
+.hint{font-size:.9rem;color:#8FB8B8;margin-top:.9rem}
+
+/* sections */
+section{padding:3rem 0 0}
+h2{font-size:clamp(1.7rem,5vw,2.2rem);font-weight:700;margin-bottom:1rem;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 1.5rem}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-left:5px solid var(--warn-line);border-radius:6px;padding:1.25rem 1.4rem}
+.warn ul{margin:.6rem 0 0;padding-left:1.2rem}
+.warn li{margin:.4rem 0}
+.warn strong{font-weight:600}
+
+/* exercises */
+.ex{border-top:1px solid var(--line)}
+.ex-item{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem 1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.ex-when{font:600 .95rem "Figtree",sans-serif;color:var(--accent)}
+.ex-item h3{font-size:1.25rem;font-weight:700;margin-bottom:.4rem}
+.ex-item p{margin:0;max-width:34rem}
+@media (max-width:34rem){.ex-item{grid-template-columns:1fr;gap:.3rem}}
+
+/* tables */
+.tbl-box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:1rem 0 .5rem}
+table{border-collapse:collapse;width:100%;min-width:15rem;font-variant-numeric:tabular-nums}
+th,td{padding:.7rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;color:var(--muted);font-size:.95rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media (max-width:40rem){.grid2{grid-template-columns:1fr}}
+.grid2 h3{font-size:1.3rem;margin-bottom:.4rem}
+.note{color:var(--muted);font-size:.97rem;margin:.3rem 0 0}
+
+/* start */
+.steps{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem 1.6rem}
+.steps ol{margin:.6rem 0 0;padding-left:1.3rem}
+.steps li{margin:.5rem 0}
+footer{padding:3rem 0 3.5rem;color:var(--muted);font-size:.93rem}
+@media (prefers-reduced-motion:reduce){.orb{transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Apneia em casa</h1>
+    <p>Treino de respiração para quem quer ficar mais tempo debaixo d’água, feito no chão da sala antes de pisar na areia.</p>
+    <div class="orb-box" aria-live="polite">
+      <div class="ring"></div>
+      <div class="orb" id="orb"><span id="orbText">Pronto</span></div>
+    </div>
+    <button class="btn" id="go" type="button">Começar guia de respiração</button>
+    <p class="hint">Inspire por 4 segundos, solte por 8. Sentado ou deitado.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="seguranca">
+    <h2>Segurança vem primeiro</h2>
+    <div class="warn" role="note">
+      <strong>Leia antes de treinar.</strong> O desmaio por falta de oxigênio chega sem aviso.
+      <ul>
+        <li><strong>Nunca faça apneia na água sozinho</strong>: nem em banheira, piscina ou mar.</li>
+        <li><strong>Treine só sentado ou deitado.</strong> Nunca em pé, dirigindo ou perto de fogo.</li>
+        <li><strong>Não hiperventile</strong> antes de prender o ar. Isso esconde a vontade de respirar e aumenta o risco.</li>
+        <li>Tontura, formigamento forte ou visão escurecendo: pare e respire normalmente.</li>
+        <li>Faça um check-up médico e, assim que puder, um curso com instrutor certificado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="exercicios">
+    <h2>Exercícios para fazer em casa</h2>
+    <p class="lead">Seis exercícios. Comece pelos três primeiros e some os outros com o tempo.</p>
+    <div class="ex">
+      <div class="ex-item">
+        <div class="ex-when">5 a 10 min por dia</div>
+        <div><h3>Respiração diafragmática</h3>
+        <p>Deitado, uma mão no peito e outra na barriga. Inspire pelo nariz inflando a barriga primeiro e o peito depois. Solte devagar. É a base de tudo.</p></div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-when">5 min</div>
+        <div><h3>Expiração longa e relaxamento</h3>
+        <p>Inspire por 4 segundos e solte pela boca, fininho, por 8. Mantenha o corpo solto. Relaxar é o que mais economiza oxigênio.</p></div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-when">3 a 4 vezes por semana</div>
+        <div><h3>Tabela de CO₂</h3>
+        <p>Prenda o ar por um tempo fixo e vá diminuindo o descanso a cada rodada. O corpo aprende a tolerar o acúmulo de CO₂, que causa a vontade de respirar. Tabela completa abaixo.</p></div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-when">1 a 2 vezes por semana</div>
+        <div><h3>Tabela de O₂</h3>
+        <p>Descanso fixo de 2 minutos e apneia cada vez mais longa. Pare antes do limite: o objetivo não é forçar.</p></div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-when">5 min</div>
+        <div><h3>Mobilidade da caixa torácica</h3>
+        <p>Alongamento lateral com os braços acima da cabeça, peito aberto com as mãos atrás da nuca e rotações suaves de tronco. Uma caixa torácica flexível ajuda muito.</p></div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-when">3 vezes por semana</div>
+        <div><h3>Condicionamento físico</h3>
+        <p>Caminhada, corrida leve, bicicleta ou natação (sempre acompanhado). Yoga e pilates ajudam na respiração e no relaxamento.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tabelas">
+    <h2>Tabelas de apneia</h2>
+    <p class="lead">Faça sentado ou deitado, com um cronômetro. Ajuste o tempo de apneia para algo confortável.</p>
+    <div class="grid2">
+      <div>
+        <h3>Tabela de CO₂</h3>
+        <div class="tbl-box"><table>
+          <tr><th>Rodada</th><th>Prender</th><th>Descansar</th></tr>
+          <tr><td>1</td><td>1:00</td><td>2:00</td></tr>
+          <tr><td>2</td><td>1:00</td><td>1:45</td></tr>
+          <tr><td>3</td><td>1:00</td><td>1:30</td></tr>
+          <tr><td>4</td><td>1:00</td><td>1:15</td></tr>
+          <tr><td>5</td><td>1:00</td><td>1:00</td></tr>
+          <tr><td>6</td><td>1:00</td><td>0:45</td></tr>
+          <tr><td>7</td><td>1:00</td><td>0:30</td></tr>
+          <tr><td>8</td><td>1:00</td><td>0:15</td></tr>
+        </table></div>
+        <p class="note">O tempo de apneia fica igual. O descanso é que encolhe.</p>
+      </div>
+      <div>
+        <h3>Tabela de O₂</h3>
+        <div class="tbl-box"><table>
+          <tr><th>Rodada</th><th>Prender</th><th>Descansar</th></tr>
+          <tr><td>1</td><td>1:00</td><td>2:00</td></tr>
+          <tr><td>2</td><td>1:15</td><td>2:00</td></tr>
+          <tr><td>3</td><td>1:30</td><td>2:00</td></tr>
+          <tr><td>4</td><td>1:45</td><td>2:00</td></tr>
+          <tr><td>5</td><td>2:00</td><td>2:00</td></tr>
+        </table></div>
+        <p class="note">O descanso fica igual. A apneia é que cresce, com calma.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="comecar">
+    <h2>Como começar</h2>
+    <div class="steps">
+      <strong>Nas primeiras 2 semanas</strong>
+      <ol>
+        <li>Faça só a respiração diafragmática, a expiração longa e a mobilidade da caixa torácica.</li>
+        <li>Acrescente a tabela de CO₂ com 30 a 45 segundos de apneia.</li>
+        <li>Aumente o tempo aos poucos. Ganhar minutos leva meses, e a evolução vem mais da calma do que da força.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Este guia é uma base para treino seco e não substitui um curso de apneia com instrutor nem a avaliação de um médico.</div>
+</footer>
+
+<script>
+(function(){
+  var orb=document.getElementById('orb'),txt=document.getElementById('orbText'),btn=document.getElementById('go');
+  var running=false,timer=null,tick=null;
+  function phase(inhale){
+    var secs=inhale?4:8;
+    orb.style.transitionDuration=secs+'s';
+    orb.className='orb '+(inhale?'in':'out');
+    var left=secs;
+    txt.textContent=(inhale?'Inspire ':'Solte ')+left;
+    clearInterval(tick);
+    tick=setInterval(function(){left--; if(left>0) txt.textContent=(inhale?'Inspire ':'Solte ')+left;},1000);
+    timer=setTimeout(function(){ if(running) phase(!inhale); },secs*1000);
+  }
+  function stop(){
+    running=false;clearTimeout(timer);clearInterval(tick);
+    orb.style.transitionDuration='1.5s';orb.className='orb';txt.textContent='Pronto';
+    btn.textContent='Começar guia de respiração';
+  }
+  btn.addEventListener('click',function(){
+    if(running){stop();return;}
+    running=true;btn.textContent='Parar';
+    orb.className='orb';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){phase(true);});});
+  });
+})();
+</script>
+</body>
+</html>
